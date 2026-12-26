@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\title{CargoMsrvContract: Declared MSRV Conflicts in Popular Crates}
+\author{P119}
+\date{2026-12-26}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among eligible MSRV-declaring crates in the top-15,000 crates.io frame by trailing-90-day downloads, an estimated 22.9\% (95\% CI 20.2\% to 25.6\%) screen positive under a declared-MSRV greedy-max metadata screen: greedy per-edge maximum-version selection reaches a mandatory version declaring rust-version above the root MSRV; 12.8\% have a local no-candidate edge (A1). A1/A2 are local per-edge labels, not global impossibility or resolver-3 rescuability.
+The screen is static and metadata-only; undeclared upstream
+\texttt{rust-version} counts as satisfying and a 300-node cap
+truncates some trees, so
+the estimate is neither a lower nor an upper bound on breakage,
+and not a compile-failure rate.
+\end{abstract}
+\section{Introduction}
+A crate author declares \texttt{package.rust-version} as the minimum
+supported Rust version (MSRV). Development and publishing happen on a
+recent toolchain, where everything is green. When an upstream
+raises its declared \texttt{rust-version} in a SemVer-compatible
+release, a downstream user at the promised MSRV may be rejected
+before compilation, depending on the globally resolved set, feature
+unification, and lockfiles \cite{cargo-resolver}. Per-project tools
+such as cargo-msrv \cite{cargo-msrv} verify one project by building
+with real toolchains. We do not solve global resolution. We measure
+a cheaper declared-MSRV greedy-max metadata screen across the
+popular crate ecosystem: how often greedy per-edge maximum-version
+selection reaches a version declaring \texttt{rust-version} above
+the root MSRV, split by a local per-edge label (A1/A2).
+\section{Method}
+We use the official crates.io database dump (snapshot 2026-12-26,
+SHA-256 \texttt{dbb5533b74804762...}). Crates are ranked by
+trailing-90-day downloads; the frame is the top 15{,}000 with a
+non-yanked stable version. Eligible crates (6461) declare a
+parseable \texttt{rust-version} on their latest stable version and
+have at least one unconditional mandatory dependency (normal or build
+kind, no target restriction, non-optional or activated by the
+default-feature closure). Of the top 15{,}000, 7664 declare no
+\texttt{rust-version} and 875 have no unconditional mandatory
+dependency. Eligible crates are stratified by download rank
+(200/800/2000/3461); pilot $n=400$ (100 per stratum) and a
+disjoint main $n=1000$ (100/300/300/300) are sampled with frozen seeds.
+Classification expands the mandatory dependency tree following
+greedy per-edge maximum-version choices (Cargo SemVer requirement
+matching; yanked/prerelease excluded unless the requirement mentions
+a prerelease; weak \texttt{dep?/feature} entries do not activate
+dependencies; tree cap 300 version nodes). This is not Cargo's
+global resolver: each edge independently takes its maximum candidate,
+so shared dependencies and feature unification are not jointly
+solved. Track A means some greedily chosen version declares
+\texttt{rust-version} above the root MSRV. A1 means some traversed
+edge locally has no candidate satisfying the requirement with
+declared \texttt{rust-version} at or below the root MSRV, counting
+undeclared as satisfying; a different upstream version choice could
+avoid that edge entirely (the idna pattern), so A1 is not global
+impossibility. A2 is Track A minus A1; a locally satisfying candidate
+on each edge does not guarantee a globally consistent selection, so
+A2 is not resolver-3 rescuability.
+Estimates are stratified Horvitz--Thompson with Taylor-linearized
+standard errors and finite-population correction; the headline treats
+pilot counts as fixed and expands the main sample over the remaining
+frame.
+\section{Results}
+Pilot Track A was 25.3\% (95\% CI 19.9\%--30.6\%),
+with A1 15.5\%, download-weighted 19.4\%, 73 positive owner
+clusters, cluster-zeroing leave-one-out minimum 23.8\%, and recent-subset
+22.9\%; all frozen gates passed. In the main sample,
+223 of 1000 crates were Track A (A1 118), HT 22.9\%.
+The fixed-pilot headline is 22.9\% (95\% CI 20.2\%--25.6\%), of which
+local-no-candidate A1 is 12.8\% (95\% CI 10.6\%--15.0\%). Manski bounds over unknowns (truncated trees and
+unparseable/no-candidate edges) are [22.9\%--24.6\%] for Track A and
+[12.8\%--14.7\%] for A1. The conditional
+remaining-frame estimate is 22.9\%; pooled raw is
+314/1400 and full-frame fixed-pilot download-weighted (HT ratio) exposure is
+19.4\%. The most frequent evidence-edge upstreams are
+\texttt{proc-macro2}, \texttt{quote}, \texttt{unicode-ident}, and
+\texttt{syn}: the proc-macro stack's MSRV raises propagate widely.
+Edition 2024 roots are 48.3\% of the main sample
+(descriptive only; no resolver-3 claim follows for A1/A2).
+\begin{table}[htbp]\centering
+\begin{tabular}{lccc}\toprule
+ & Pilot & Main & Headline\\\midrule
+Track A & 25.3\% & 22.9\% & 22.9\%\\
+A1 local-no-candidate & 15.5\% & 12.9\% & 12.8\%\\
+Download-weighted A & 19.4\% & 20.2\% & 19.4\% (pooled)\\
+\bottomrule\end{tabular}
+\caption{Stratified HT rates; headline is fixed-pilot full-frame.}
+\end{table}
+\section{Discussion}
+About one in four eligible popular crates screens positive: greedy
+maximum-version traversal of its mandatory tree reaches declared
+metadata above its promised MSRV, and about one in eight has a local
+no-candidate edge. Neither number is a global-resolution result.
+False positives arise when another upstream version avoids the
+offending edge (idna pattern) or when feature activation differs
+from the default closure; false negatives arise from undeclared
+upstream \texttt{rust-version}, target/dev dependencies, non-default
+features, and the 300-node cap. Hence the screen is neither a lower
+nor an upper bound on true MSRV breakage, and a positive screen
+does not prove a downstream build fails (lockfiles, global
+resolution, and resolver-3 preference can all change outcomes).
+Its use is triage: flagging promises worth a real toolchain check. Tree truncation at 300 nodes affected
+14 sampled crates; classification used seen nodes.
+Audits refetched the sparse index for sampled crates (script-assisted,
+non-blind): pilot20 20/20, pooled80 80/80, excluded32 32/32.
+Agreement checks dump-versus-index consistency, not construct validity.
+\section{Conclusion}
+Declared MSRV promises in popular crates are frequently inconsistent
+with the declared requirements of their own dependency trees:
+22.9\% Track A, 12.8\% A1 local-no-candidate. The accompanying CLI
+(\texttt{cargo-msrv-contract}) screens a crate against sparse-index
+metadata and exits non-zero on Track A, so maintainers can check the
+promise before publishing.
+\begin{thebibliography}{9}
+\bibitem{cargo-resolver} Cargo Book, Dependency Resolution and
+MSRV-aware resolver. \url{https://doc.rust-lang.org/cargo/reference/resolver.html}
+\bibitem{cargo-msrv} foresterre, cargo-msrv: find the minimum
+supported Rust version. \url{https://github.com/foresterre/cargo-msrv}
+\bibitem{crates-data} crates.io, Data Access / database dump.
+\url{https://crates.io/data-access}
+\end{thebibliography}
+\end{document}

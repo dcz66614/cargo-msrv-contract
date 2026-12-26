@@ -1,0 +1,288 @@
+{
+ "frame": {
+  "snapshot_date": "2026-12-26",
+  "top15k": 15000,
+  "eligible_frame": 6461,
+  "buckets": {
+   "prerelease_only_or_all_yanked": 85,
+   "eligible": 6461,
+   "zero_unconditional_mandatory_deps": 875,
+   "no_rust_version_declared": 7664
+  },
+  "strata_sizes": {
+   "1": 200,
+   "2": 800,
+   "3": 2000,
+   "4": 3461
+  },
+  "dump_sha256": "dbb5533b74804762ac88eaae83cdb0ff0ca2ce40106627bebc07142229026b58",
+  "dump_bytes": 2807488639
+ },
+ "pilot_n": 400,
+ "main_n": 1000,
+ "pilot": {
+  "leaf_counts": {
+   "negative": 309,
+   "A2": 43,
+   "A1": 48
+  },
+  "weights_frame": "full",
+  "track_a_ht": {
+   "rate": 0.25266522210184184,
+   "se": 0.027379047434800605,
+   "ci95": [
+    0.19900228912963264,
+    0.30632815507405103
+   ],
+   "num_hat": 1632.47,
+   "den_hat": 6461.0
+  },
+  "a1_ht": {
+   "rate": 0.15492648196873549,
+   "se": 0.02323049145908744,
+   "ci95": [
+    0.1093947187089241,
+    0.20045824522854688
+   ],
+   "num_hat": 1000.98,
+   "den_hat": 6461.0
+  },
+  "a2_ht": {
+   "rate": 0.09773874013310634,
+   "se": 0.018227030425240643,
+   "ci95": [
+    0.062013760499634675,
+    0.133463719766578
+   ],
+   "num_hat": 631.49,
+   "den_hat": 6461.0
+  },
+  "dl_weighted_a": 0.19439821109500965,
+  "recent_ht": {
+   "rate": 0.22871621398851327,
+   "se": 0.02711518075301232,
+   "ci95": [
+    0.17557045971260912,
+    0.2818619682644174
+   ],
+   "num_hat": 1387.42,
+   "den_hat": 6066.12
+  },
+  "recent_n": 381,
+  "owners_positive": 73,
+  "truncated": 3,
+  "raw_a": 91,
+  "raw_a1": 48,
+  "loo_min": 0.23802197802197805,
+  "top_upstream": {
+   "name": "proc-macro2",
+   "hits": 14,
+   "rate_without": 0.23328432131249033
+  }
+ },
+ "main": {
+  "leaf_counts": {
+   "negative": 777,
+   "A2": 105,
+   "A1": 118
+  },
+  "weights_frame": "remaining_after_pilot",
+  "track_a_ht": {
+   "rate": 0.22906506077104988,
+   "se": 0.01482442464438343,
+   "ci95": [
+    0.20000918846805835,
+    0.2581209330740414
+   ],
+   "num_hat": 1388.3633333333332,
+   "den_hat": 6061.0
+  },
+  "a1_ht": {
+   "rate": 0.12889072210306332,
+   "se": 0.0120177756719633,
+   "ci95": [
+    0.10533588178601525,
+    0.1524455624201114
+   ],
+   "num_hat": 781.2066666666667,
+   "den_hat": 6061.0
+  },
+  "a2_ht": {
+   "rate": 0.10017433866798657,
+   "se": 0.010348155126432902,
+   "ci95": [
+    0.07989195462017809,
+    0.12045672271579505
+   ],
+   "num_hat": 607.1566666666666,
+   "den_hat": 6061.0
+  },
+  "dl_weighted_a": 0.20224596362101557,
+  "recent_ht": {
+   "rate": 0.21175310544275378,
+   "se": 0.014672332933839422,
+   "ci95": [
+    0.1829953328924285,
+    0.24051087799307905
+   ],
+   "num_hat": 1227.6633333333334,
+   "den_hat": 5797.616666666667
+  },
+  "recent_n": 959,
+  "owners_positive": 186,
+  "truncated": 11,
+  "raw_a": 223,
+  "raw_a1": 118
+ },
+ "gates": {
+  "frame_E>=2000": true,
+  "eligible>=360": true,
+  "track_a>=15": true,
+  "ci_lower>=10": true,
+  "dl_weighted>=10": true,
+  "a1>=3_or_12cases_10owners": true,
+  "owners>=40": true,
+  "loo>=12": true,
+  "remove_top_upstream>=10": true,
+  "recent>=10": true
+ },
+ "pilot_pass": true,
+ "headline_fixed_pilot": {
+  "rate": 0.22896816798225247,
+  "se": 0.013906645684817824,
+  "ci95": [
+   0.20171114244000954,
+   0.2562251935244954
+  ]
+ },
+ "headline_a1_fixed_pilot": {
+  "rate": 0.12834029819945314,
+  "se": 0.011273756128736974,
+  "ci95": [
+   0.10624373618712868,
+   0.1504368602117776
+  ]
+ },
+ "conditional_remaining": {
+  "rate": 0.22906506077104988,
+  "se": 0.01482442464438343,
+  "ci95": [
+   0.20000918846805835,
+   0.2581209330740414
+  ],
+  "num_hat": 1388.3633333333332,
+  "den_hat": 6061.0
+ },
+ "pooled_raw": {
+  "n": 1400,
+  "a": 314,
+  "a1": 166
+ },
+ "dl_weighted_pooled": 0.19423262182813905,
+ "manski_track_a": [
+  0.22896816798225247,
+  0.24601867615952122
+ ],
+ "manski_a1": [
+  0.12834029819945314,
+  0.14712480008254655
+ ],
+ "unknown_counts": {
+  "pilot_truncated": 3,
+  "main_truncated": 11,
+  "pilot_unknown_edges_rows": 0,
+  "main_unknown_edges_rows": 0
+ },
+ "estimand": "declared-MSRV greedy-max metadata screen (local per-edge A1/A2; not global impossibility/rescuability, not a lower bound)",
+ "top_upstreams": [
+  [
+   "proc-macro2",
+   130
+  ],
+  [
+   "quote",
+   80
+  ],
+  [
+   "unicode-ident",
+   68
+  ],
+  [
+   "syn",
+   48
+  ],
+  [
+   "tokio",
+   37
+  ],
+  [
+   "zeroize",
+   30
+  ],
+  [
+   "uuid",
+   30
+  ],
+  [
+   "thiserror",
+   29
+  ],
+  [
+   "indexmap",
+   29
+  ],
+  [
+   "hashbrown",
+   21
+  ],
+  [
+   "thiserror-impl",
+   20
+  ],
+  [
+   "getrandom",
+   19
+  ],
+  [
+   "icu_normalizer",
+   17
+  ],
+  [
+   "icu_properties",
+   17
+  ],
+  [
+   "icu_collections",
+   16
+  ],
+  [
+   "time",
+   16
+  ],
+  [
+   "serde_core",
+   16
+  ],
+  [
+   "serde",
+   16
+  ],
+  [
+   "icu_provider",
+   15
+  ],
+  [
+   "icu_normalizer_data",
+   14
+  ]
+ ],
+ "edition2024_share": {
+  "pilot": 0.4825,
+  "main": 0.483
+ },
+ "audits": {
+  "pilot20": "20/20",
+  "pooled80": "80/80",
+  "excluded32": "32/32"
+ }
+}

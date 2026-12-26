@@ -1,0 +1,19 @@
+{
+ "snapshot_date": "2026-12-26",
+ "top15k": 15000,
+ "eligible_frame": 6461,
+ "buckets": {
+  "prerelease_only_or_all_yanked": 85,
+  "eligible": 6461,
+  "zero_unconditional_mandatory_deps": 875,
+  "no_rust_version_declared": 7664
+ },
+ "strata_sizes": {
+  "1": 200,
+  "2": 800,
+  "3": 2000,
+  "4": 3461
+ },
+ "dump_sha256": "dbb5533b74804762ac88eaae83cdb0ff0ca2ce40106627bebc07142229026b58",
+ "dump_bytes": 2807488639
+}
